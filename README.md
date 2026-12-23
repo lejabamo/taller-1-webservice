@@ -80,9 +80,9 @@ Acceder en navegador a: `http://localhost:5000` y `http://localhost:5000/health`
 
 ### 5.3 Publicación en Docker Hub
 ```bash
-docker image tag colombia-weather-service:1.0 <tu-usuario-dockerhub>/colombia-weather-service:1.0
+docker image tag colombia-weather-service:1.0 leobas007/colombia-weather-service:1.0
 docker login
-docker image push <tu-usuario-dockerhub>/colombia-weather-service:1.0
+docker image push leobas007/colombia-weather-service:1.0
 ```
 
 ---
@@ -102,7 +102,7 @@ docker image push <tu-usuario-dockerhub>/colombia-weather-service:1.0
    ```
 4. Descargar y ejecutar el contenedor exponiendo el puerto HTTP `80`:
    ```bash
-   docker run -d --name weather-service --restart unless-stopped -p 80:5000 <tu-usuario-dockerhub>/colombia-weather-service:1.0
+   docker run -d --name weather-service --restart unless-stopped -p 80:5000 leobas007/colombia-weather-service:1.0
    ```
 5. Validar desde el navegador en `http://<IP-PUBLICA-EC2>/` y `http://<IP-PUBLICA-EC2>/health`.
 6. **Cierre responsable de recursos**: una vez capturadas las evidencias y finalizada la evaluación, terminar la instancia desde *EC2 → Instances → Instance state → Terminate instance* para evitar consumo innecesario de créditos.
