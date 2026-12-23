@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Taller 1 — Despliegue de un Web Service en la Nube</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 18mm 20mm 18mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1c2430;
+      line-height: 1.55;
+      font-size: 10.5pt;
+      margin: 0;
+      background: #ffffff;
+    }
+    .cover-header {
+      border-bottom: 3px solid #1b365d;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .institution {
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #4a5568;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: 19pt;
+      color: #1b365d;
+      margin: 6px 0 8px 0;
+      line-height: 1.2;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 16px;
+      font-size: 9.2pt;
+      color: #334155;
+      margin-top: 8px;
+    }
+    h2 {
+      font-size: 13pt;
+      color: #1b365d;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.5pt;
+      color: #2c5282;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 9px 0; text-align: justify; }
+    ul, ol { margin: 0 0 10px 0; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9.2pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: #1b365d;
+      font-weight: 600;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    pre {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid #1b365d;
+      padding: 9px 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.4pt;
+      overflow-x: auto;
+      line-height: 1.4;
+      margin: 8px 0 12px 0;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+    }
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 12px;
+      margin: 12px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .figure {
+      margin: 12px 0 16px 0;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+    .figure img {
+      max-width: 100%;
+      max-height: 360px;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .caption {
+      font-size: 8.6pt;
+      color: #475569;
+      margin-top: 5px;
+      font-style: italic;
+    }
+    .callout {
+      background: #f8fafc;
+      border-left: 3px solid #2c5282;
+      padding: 9px 12px;
+      margin: 10px 0 14px 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+  <div class="cover-header">
+    <div class="institution">Universidad del Valle · Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes</div>
+    <h1>Taller 1: Creación y Despliegue de un Web Service en la Nube</h1>
+    <div class="meta-grid">
+      <div><strong>Asignatura:</strong> Computación Distribuida y Frameworks para Aplicaciones Inteligentes</div>
+      <div><strong>Actividad:</strong> Actividad 7 — Taller 1 (Evaluativa, 15%)</div>
+      <div><strong>Estudiante:</strong> Leonardo Bastidas (<code>leonardo.bastidas@correounivalle.edu.co</code>)</div>
+      <div><strong>Fecha:</strong> Diciembre 2026</div>
+    </div>
+  </div>
+
+  <h2>Resumen Ejecutivo y Entregables Verificados</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">Entregable / Recurso</th>
+        <th>Referencia Pública Verificada</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Repositorio GitHub (código + Dockerfile)</strong></td>
+        <td><code>https://github.com/lejabamo/taller-1-webservice</code></td>
+      </tr>
+      <tr>
+        <td><strong>Imagen pública en Docker Hub</strong></td>
+        <td><code>https://hub.docker.com/r/leobas007/colombia-weather-service</code> (tags <code>1.0</code>, <code>latest</code> · 46.4 MB)</td>
+      </tr>
+      <tr>
+        <td><strong>Instancia AWS EC2</strong></td>
+        <td><code>taller1-weather-ec2</code> (<code>i-0070bcf08b7776b7b</code>) · <code>t3.micro</code> · Ubuntu · <code>us-east-2</code></td>
+      </tr>
+      <tr>
+        <td><strong>URL pública del servicio en vivo</strong></td>
+        <td><code>http://18.116.235.9/</code> · <code>http://ec2-18-116-235-9.us-east-2.compute.amazonaws.com/</code></td>
+      </tr>
+      <tr>
+        <td><strong>Endpoint de salud (JSON)</strong></td>
+        <td><code>http://18.116.235.9/health</code> (<code>status: ok</code>, <code>hostname: 3b450561a3ca</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1. Contexto Conceptual: De Proceso Local a Servicio de Red</h2>
+  <p>
+    Un <strong>proceso</strong> es una instancia de un programa en ejecución gestionada por el sistema operativo. Cuando se ejecuta de forma local por línea de comandos (por ejemplo, <code>python weather_service.py popayan</code>), realiza su cálculo y finaliza. Al encapsular esa lógica mediante un servidor HTTP/WSGI (<strong>Flask + Gunicorn</strong>) escuchando sobre un puerto TCP (<code>0.0.0.0:5000</code>), el proceso se convierte en un <strong>servicio de red</strong> capaz de atender solicitudes concurrentes de usuarios o sistemas remotos.
+  </p>
+  <p>
+    La contenerización con <strong>Docker</strong> empaqueta el código fuente, el intérprete de Python y todas sus dependencias en una imagen inmutable y portátil. Publicar dicha imagen en <strong>Docker Hub</strong> permite desplegar exactamente el mismo entorno de ejecución en una máquina virtual en la nube pública (<strong>AWS EC2</strong>), eliminando problemas de compatibilidad.
+  </p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 175" width="100%" height="165" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b365d"/>
+        </marker>
+      </defs>
+      <!-- Cliente -->
+      <rect x="12" y="45" width="130" height="72" rx="6" fill="#ffffff" stroke="#1b365d" stroke-width="1.6"/>
+      <text x="77" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#1b365d">Cliente Externo</text>
+      <text x="77" y="93" text-anchor="middle" font-size="9.5" fill="#475569">Navegador / REST</text>
+      <!-- EC2 Box -->
+      <rect x="195" y="14" width="380" height="145" rx="6" fill="#edf2f7" stroke="#2c5282" stroke-width="1.5"/>
+      <text x="385" y="32" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1b365d">AWS EC2 — Ubuntu t3.micro (us-east-2 · 18.116.235.9)</text>
+      <!-- Docker Box -->
+      <rect x="212" y="44" width="346" height="100" rx="5" fill="#ffffff" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.3"/>
+      <text x="385" y="61" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">Contenedor Docker: leobas007/colombia-weather-service:1.0</text>
+      <!-- Flask -->
+      <rect x="228" y="74" width="142" height="54" rx="4" fill="#1b365d"/>
+      <text x="299" y="97" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Flask + Gunicorn</text>
+      <text x="299" y="113" text-anchor="middle" font-size="9" fill="#cbd5e1">app.py (:5000)</text>
+      <!-- Business logic -->
+      <rect x="400" y="74" width="142" height="54" rx="4" fill="#2c5282"/>
+      <text x="471" y="97" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">Proceso Negocio</text>
+      <text x="471" y="113" text-anchor="middle" font-size="9" fill="#cbd5e1">weather_service.py</text>
+      <!-- Open-Meteo -->
+      <rect x="622" y="52" width="126" height="60" rx="6" fill="#ffffff" stroke="#1b365d" stroke-width="1.6"/>
+      <text x="685" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1b365d">Open-Meteo API</text>
+      <text x="685" y="96" text-anchor="middle" font-size="9" fill="#475569">Datos climáticos</text>
+      <!-- Arrows -->
+      <line x1="142" y1="81" x2="225" y2="96" stroke="#1b365d" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="176" y="74" text-anchor="middle" font-size="8.5" fill="#1b365d">HTTP :80</text>
+      <line x1="370" y1="101" x2="397" y2="101" stroke="#1b365d" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="542" y1="98" x2="619" y2="84" stroke="#1b365d" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="582" y="76" text-anchor="middle" font-size="8.5" fill="#1b365d">HTTPS</text>
+    </svg>
+    <div class="caption">Figura 1. Arquitectura de transformación de proceso local a servicio de red contenerizado en AWS EC2.</div>
+  </div>
+
+  <h2>2. Desarrollo del Web Service (Python + Flask)</h2>
+  <p>
+    Se desarrolló <strong>Monitor Climático de Colombia</strong>, un servicio web que consulta en tiempo real la API pública de Open-Meteo para siete ciudades colombianas (Popayán, Cali, Bogotá, Medellín, Barranquilla, Cartagena y Pasto), calcula métricas agregadas a 7 días (promedio, mínimo, máximo y precipitación acumulada) e integra un mecanismo de respaldo local (<em>fallback</em>) para garantizar disponibilidad continua.
+  </p>
+  <ul>
+    <li><code>weather_service.py</code>: lógica de consulta y agregación, ejecutable también como proceso CLI independiente.</li>
+    <li><code>app.py</code>: servidor web Flask con dashboard HTML (<code>/</code>) y endpoints REST JSON (<code>/api/weather/&lt;ciudad&gt;</code>, <code>/api/cities</code>, <code>/health</code>).</li>
+    <li><code>test_app.py</code>: 5 pruebas unitarias y de endpoints ejecutadas localmente con éxito (<code>Ran 5 tests in 0.232s — OK</code>).</li>
+  </ul>
+
+  <h2>3. Contenerización con Docker y Validación Local</h2>
+  <p>
+    El archivo <code>Dockerfile</code> utiliza <code>python:3.11-slim</code>, instala dependencias desde <code>requirements.txt</code> (Flask 3.1.0, requests 2.32.3, gunicorn 23.0.0), ejecuta el proceso bajo un usuario no privilegiado (<code>appuser</code>) y expone el puerto <code>5000</code> con Gunicorn.
+  </p>
+  <pre>docker build -t colombia-weather-service:1.0 .
+docker run -d --name weather-test -p 5000:5000 colombia-weather-service:1.0</pre>
+
+  <div class="figure">
+    <img src="evidencias/01_local_dashboard.png" alt="Dashboard local en Docker" />
+    <div class="caption">Evidencia 1. Servicio web ejecutándose localmente en contenedor Docker (http://localhost:5000).</div>
+  </div>
+
+  <div class="figure">
+    <img src="evidencias/02_local_health.png" alt="Endpoint health local" />
+    <div class="caption">Evidencia 2. Respuesta JSON del endpoint de diagnóstico /health en el contenedor local.</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>4. Publicación en GitHub y Docker Hub</h2>
+  <p>
+    El código fuente y el <code>Dockerfile</code> se publicaron en GitHub (<code>https://github.com/lejabamo/taller-1-webservice</code>). A continuación, la imagen construida se etiquetó y subió al repositorio público de Docker Hub <code>leobas007/colombia-weather-service</code> (tags <code>1.0</code> y <code>latest</code>, arquitectura <code>linux/amd64</code>, 46.4 MB).
+  </p>
+  <pre>docker tag colombia-weather-service:1.0 leobas007/colombia-weather-service:1.0
+docker push leobas007/colombia-weather-service:1.0</pre>
+
+  <div class="figure">
+    <img src="evidencias/03_github_repo.png" alt="Repositorio en GitHub" />
+    <div class="caption">Evidencia 3. Repositorio público en GitHub con el código fuente y Dockerfile.</div>
+  </div>
+
+  <div class="figure">
+    <img src="evidencias/04_dockerhub_published.png" alt="Imagen en Docker Hub" />
+    <div class="caption">Evidencia 4. Imagen pública leobas007/colombia-weather-service publicada en Docker Hub.</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>5. Despliegue en Nube Pública (AWS EC2)</h2>
+  <p>
+    Se creó la instancia <code>taller1-weather-ec2</code> (<code>i-0070bcf08b7776b7b</code>) en AWS EC2 (región <code>us-east-2</code>, Ohio) con sistema operativo Ubuntu Server (<em>Free tier eligible</em>), tipo <code>t3.micro</code>, par de claves SSH <code>taller1-key.pem</code> y grupo de seguridad con puertos <strong>SSH (22)</strong> y <strong>HTTP (80)</strong> habilitados.
+  </p>
+
+  <div class="figure">
+    <img src="evidencias/05_ec2_config.png" alt="Configuración EC2" />
+    <div class="caption">Evidencia 5. Configuración de la instancia EC2 Ubuntu Free Tier y reglas de red (SSH y HTTP).</div>
+  </div>
+
+  <div class="figure">
+    <img src="evidencias/06_ec2_running.png" alt="Instancia EC2 en ejecución" />
+    <div class="caption">Evidencia 6. Instancia taller1-weather-ec2 en estado En ejecución con IP pública 18.116.235.9.</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h3>Acondicionamiento vía SSH y verificación pública</h3>
+  <p>
+    Mediante conexión SSH con la llave <code>taller1-key.pem</code> se instaló Docker en la máquina virtual, se habilitó al usuario <code>ubuntu</code> y se desplegó el contenedor mapeando el puerto público <code>80</code> al puerto <code>5000</code> interno:
+  </p>
+  <pre>ssh -i taller1-key.pem ubuntu@18.116.235.9
+sudo apt-get update -y &amp;&amp; sudo apt-get install -y docker.io
+sudo systemctl enable --now docker &amp;&amp; sudo usermod -aG docker ubuntu
+sudo docker run -d --name weather-service --restart unless-stopped -p 80:5000 leobas007/colombia-weather-service:1.0</pre>
+
+  <div class="figure">
+    <img src="evidencias/07_ec2_live_dashboard.png" alt="Servicio en vivo en AWS EC2" />
+    <div class="caption">Evidencia 7. Servicio web operando públicamente desde AWS EC2 en http://18.116.235.9/ con datos en vivo.</div>
+  </div>
+
+  <h2>6. Guía Resumida de Replicación y Gestión de Costos</h2>
+  <ol>
+    <li><strong>Desarrollo y pruebas:</strong> separar lógica de negocio (<code>weather_service.py</code>) y capa HTTP (<code>app.py</code>) y validar con <code>unittest</code>.</li>
+    <li><strong>Contenerización:</strong> construir imagen reproducible con <code>Dockerfile</code> (<code>python:3.11-slim</code>, usuario no-root, Gunicorn).</li>
+    <li><strong>Distribución:</strong> versionar en GitHub y publicar la imagen en Docker Hub (<code>docker tag</code> + <code>docker push</code>).</li>
+    <li><strong>Despliegue en AWS EC2:</strong> lanzar instancia Ubuntu Free Tier con puerto 80 abierto, instalar <code>docker.io</code> por SSH y ejecutar <code>docker run -p 80:5000</code>.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Gestión responsable de recursos en AWS:</strong> la instancia <code>t3.micro</code> se encuentra cubierta por la capa gratuita (<em>Free Tier</em>). Una vez concluida la verificación y calificación de la actividad, se debe terminar la instancia desde <em>EC2 → Instances → Terminate instance</em> para evitar cargos futuros.
+  </div>
+
+  <h2>7. Conclusiones</h2>
+  <p>
+    La integración de Python/Flask, Docker, GitHub, Docker Hub y AWS EC2 demostró de forma práctica el ciclo completo de ingeniería de servicios en la nube: desde la abstracción de un proceso local como servicio HTTP/REST hasta su empaquetado portátil y despliegue reproducible sobre infraestructura pública escalable.
+  </p>
+
+</body>
+</html>
