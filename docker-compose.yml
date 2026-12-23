@@ -1,0 +1,10 @@
+services:
+  weather-service:
+    build: .
+    image: colombia-weather-service:1.0
+    container_name: colombia-weather-service
+    ports:
+      - "5000:5000"
+    environment:
+      - DEFAULT_CITY=popayan
+    restart: unless-stopped

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor Climático de Colombia | Servicio Web en la Nube</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --border: #dfe5ec;
+      --text: #1c2430;
+      --muted: #5a6778;
+      --primary: #1b365d;
+      --accent: #2c5282;
+      --badge-bg: #edf2f7;
+      --ok-bg: #e6f4ea;
+      --ok-text: #1e6b3a;
+      --warn-bg: #fef7e0;
+      --warn-text: #8a5a00;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 1.5rem 2rem;
+      border-bottom: 3px solid #0f2340;
+    }
+    .header-inner, main, footer {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    header p {
+      font-size: 0.875rem;
+      color: #cbd5e1;
+      margin-top: 0.25rem;
+    }
+    .version-tag {
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.14);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    main {
+      padding: 1.75rem 2rem 2.5rem;
+    }
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .toolbar form {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    select {
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+      min-width: 220px;
+    }
+    button {
+      padding: 0.48rem 1rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent); }
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+    .status-live { background: var(--ok-bg); color: var(--ok-text); }
+    .status-cache { background: var(--warn-bg); color: var(--warn-text); }
+    .city-meta {
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .city-meta h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .city-meta span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.15rem;
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .kpi-value {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .panel-header {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: #fafbfc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .panel-header h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.7rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      background: #fafbfc;
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    .endpoints {
+      padding: 1rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .endpoints a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .endpoints a:hover { text-decoration: underline; }
+    footer {
+      padding: 0 2rem 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    code {
+      background: var(--badge-bg);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <h1>Monitor Climático de Colombia — Web Service en la Nube</h1>
+        <span class="version-tag">v{{ app_version }} · Docker / Flask</span>
+      </div>
+      <p>Taller 1 · Computación Distribuida y Frameworks para Aplicaciones Inteligentes · Universidad del Valle</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <form method="get" action="/">
+        <label for="city">Ciudad de consulta:</label>
+        <select id="city" name="city" onchange="this.form.submit()">
+          {% for c in cities %}
+            <option value="{{ c.key }}" {% if c.key == report.city_key %}selected{% endif %}>
+              {{ c.name }} ({{ c.department }})
+            </option>
+          {% endfor %}
+        </select>
+        <button type="submit">Consultar</button>
+      </form>
+      <div>
+        {% if report.source == "open-meteo-live" %}
+          <span class="status-pill status-live">Fuente en vivo: Open-Meteo API</span>
+        {% else %}
+          <span class="status-pill status-cache">Modo respaldo local (fallback)</span>
+        {% endif %}
+      </div>
+    </section>
+
+    <div class="city-meta">
+      <h2>{{ report.city }}, {{ report.department }}</h2>
+      <span>Altitud: {{ report.altitude_m }} m s. n. m. · Lat {{ report.coordinates.lat }}, Lon {{ report.coordinates.lon }}</span>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Temperatura actual</div>
+        <div class="kpi-value">{{ report.current.temperature_c }} °C</div>
+        <div class="kpi-sub">Humedad relativa: {{ report.current.humidity_pct }}%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Promedio 7 días</div>
+        <div class="kpi-value">{{ report.summary_7d.avg_temp_c }} °C</div>
+        <div class="kpi-sub">Rango: {{ report.summary_7d.min_temp_c }} °C – {{ report.summary_7d.max_temp_c }} °C</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Viento actual</div>
+        <div class="kpi-value">{{ report.current.wind_kmh }} km/h</div>
+        <div class="kpi-sub">Precipitación actual: {{ report.current.precipitation_mm }} mm</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Precipitación acumulada (7d)</div>
+        <div class="kpi-value">{{ report.summary_7d.total_precipitation_mm }} mm</div>
+        <div class="kpi-sub">Ventana de pronóstico diario</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h3>Pronóstico diario (próximos 7 días)</h3>
+        <span style="font-size: 0.8rem; color: var(--muted);">Actualizado: {{ report.timestamp_utc }}</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Mínima (°C)</th>
+            <th>Promedio (°C)</th>
+            <th>Máxima (°C)</th>
+            <th>Precipitación (mm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in report.daily %}
+          <tr>
+            <td>{{ row.date }}</td>
+            <td>{{ row.temp_min_c }}</td>
+            <td><strong>{{ row.temp_avg_c }}</strong></td>
+            <td>{{ row.temp_max_c }}</td>
+            <td>{{ row.precipitation_mm }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h3>Endpoints REST disponibles</h3>
+      </div>
+      <div class="endpoints">
+        <a href="/api/weather/{{ report.city_key }}">GET /api/weather/{{ report.city_key }}</a>
+        <a href="/api/cities">GET /api/cities</a>
+        <a href="/health">GET /health</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Nodo de ejecución (contenedor): <code>{{ report.host_node }}</code></span>
+    <span>Autor: Leonardo Bastidas · Maestría en Computación (Univalle)</span>
+  </footer>
+</body>
+</html>
